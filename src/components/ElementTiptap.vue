@@ -1,6 +1,7 @@
 <template>
   <div
     v-if="editor"
+    :dir="isRTL ? 'rtl' : 'ltr'"
     :style="editorStyle"
     :class="[
       {
@@ -252,6 +253,10 @@ export default defineComponent({
     const t = (...args: any[]): string => {
       return i18nHandler.apply(Trans, args);
     };
+    // rtl
+    const isRTL = computed(() => {
+      return props.lang && props.lang.toLowerCase().startsWith('ar');
+    });
 
     const isFullscreen = ref(false);
     const toggleFullscreen = (val: boolean) => {
